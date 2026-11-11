@@ -75,16 +75,16 @@ Below are the 15 brown rectangles.
 ### Primary Variables 
 * Suppose $k$ indexes the $N$ candidate rectangles, $R_1, ... R_N$. 
 * Suppose $i, j$ index the rows and columns of the image, respectively. 
-* One set of variables is $y_k \in \{0,1\}$, $k=1,...,N$. If $y_l$ is $1$, then rectangle $R_l$ is included in the solution, otherwise $y_l = 0$. 
-* Another set of variables $x_k \in \{0,1,2,...,L\}$, where $L$ represents a maximum possible stack height of the rectangles. Rather than sequentially adding rectangles in order to recreate an image, the model is encoded as rectangles existing at discrete depths. Suppose (as is the case) that in example 36, the shortest sequence of rectangles recreating the image starts with placing a red rectangle down that is the size of the canvas. If the red background corresponds to rectangle $R_b$, then $x_b = 1$. A rectangle at index $s$ lying directly on top of $R_b$ would have $x_s = 2$. 
+* One set of variables is $y_k \in \lbrace 0,1\rbrace $, $k=1,...,N$. If $y_l$ is $1$, then rectangle $R_l$ is included in the solution, otherwise $y_l = 0$. 
+* Another set of variables $x_k \in \lbrace 0,1,2,...,L\rbrace$, where $L$ represents a maximum possible stack height of the rectangles. Rather than sequentially adding rectangles in order to recreate an image, the model is encoded as rectangles existing at discrete depths. Suppose (as is the case) that in example 36, the shortest sequence of rectangles recreating the image starts with placing a red rectangle down that is the size of the canvas. If the red background corresponds to rectangle $R_b$, then $x_b = 1$. A rectangle at index $s$ lying directly on top of $R_b$ would have $x_s = 2$. 
 
 ### Image Consistency Variables 
 
 These are variables associated with ensuring the set of rectangles and depth order of rectangles recreates the input image. 
 * A pixel at position $i,j$ in the image has color $C_{ij}$. Of the candidate rectangles $R_1,..., R_N$, some of these rectangles will cover pixel $i,j$ and  have color $C_{ij}$ whereas other rectangles will cover pixel $i,j$ and have color different to $C_{ij}$. 
 * Suppose $B_{ij}$ represents the indices of a set of 'bad rectangles' that cover pixel $i,j$ with the wrong color and $G_{ij}$ represents the indices of a set of good rectangles that cover pixel $i,j$ with the right color. 
-* Variables $g_{ij} = max\{x_s: s \in G_{ij}\}$.
-* Variables $b_{ij} = max\{x_t: t \in B_{ij}\}$.
+* Variables $g_{ij} = max \lbrace x_s: s \in G_{ij}\rbrace $.
+* Variables $b_{ij} = max\lbrace x_t: t \in B_{ij}\rbrace$.
 * In other words, variables $b_{ij}, g_{ij}$, keep track of the maximum height of bad and good rectangles, respectively. A pixel will be the correct color if $g_{ij} > b_{ij}$, which I will elaborate on in the constraints section. 
 
 ## Objective 
@@ -98,40 +98,41 @@ All of the constraints below use the functionality provided by CP-SAT. However, 
 
 ### Constraint 1: Binding $x_k$ and $y_k$
 This constraint uses `OnlyEnforceIf` in CP-SAT to encode the following. 
-$$
+```math
 \begin{aligned}
 x_k &\geq 1 \quad \text{if}\quad y_k = 1 \\
 x_k &= 0 \quad \text{if}\quad y_k = 0
 \end{aligned}
-$$
+```
 
 ### Constraint 2: Overlap Constraint
 Note that two rectangles that cover the same pixel cannot exist on the same depth. 
 This constraint again uses `OnlyEnforceIf` to encode the following equation where $s,t$ are indices of two rectangles that overlap. 
-$$
+```math
 x_s \neq x_t\quad \text{if}\quad y_s = 1, y_t = 1
-$$
+```
 
 ### Constraint 3: Set Cover Constraint
 For each pixel $i,j$, ensure that at least one rectangle of the correct color is included in the solution.  
-$$
-\sum_{s \in G_{ij}}x_s \geq 1
-$$
+
+```math
+\sum_{\lbrace s \in G_{ij}\rbrace} x_s \geq 1
+```
 
 ### Constraint 4: Max Equality Constraint 
 As alluded to in the variables section, for all pixels $i,j$, capture the maximum height of the rectangle of the correct and incorrect colors. This constraint uses `AddMaxEquality` in CP-SAT.
-$$
-\begin{aligned}
-g_{ij} &= max\{x_s: s \in G_{ij}\}\\
-b_{ij} &= max\{x_t: t \in B_{ij}\}
-\end{aligned}
-$$
+```math
+\begin{align}
+g_{ij} &= max \lbrace x_s: s \in G_{ij} \rbrace \\
+b_{ij} &= max \lbrace x_t: t \in B_{ij} \rbrace
+\end{align}
+```
 ### Constraint 5: Image Reproduction Constraint
 For all pixels $i,j$ ensure that a rectangle covering $i,j$ of the correct color is closer to the viewer than a rectangle of the incorrect color. 
 
-$$
+```math
 g_{ij} \geq b_{ij} + 1
-$$
+```
 
 ### Constraint 6: Symmetry Breaking Constraint (Optional, but a bad idea in this case)
 Suppose we have a set of variables that satisfies the constraints. Then, we can generate another solution by, say, adding $1$ to every non-zero $x_k$. Conceptually this just shifts the entire stack of rectangles one unit closer to the viewer. Usually multiple equivalent solutions is something to avoid in optimization. 
@@ -143,12 +144,12 @@ This is the case for my example. I could not find a symmetry breaking constraint
 
 ### Constraint 7: Background is ____ Constraint (Optional)
 This constraint is optional, but improves run-time substantially on the harder instances. For simpler images, the run-time is manageable without this constraint. If $b$ represents the index of rectangle $R_b$ that makes the background a certain color, the constraint is as follows. 
-$$
+```math
 \begin{aligned}
 x_{b} &= 1\\
 y_b &= 1
 \end{aligned}
-$$
+```
 
 ## Model performance
 Below is the shortest solution to example 36. The optimization took about 45 seconds. 
