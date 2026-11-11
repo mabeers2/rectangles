@@ -91,7 +91,7 @@ These are variables associated with ensuring the set of rectangles and depth ord
 The objective is simply to minimize the number of rectangles, which can be expressed as follows. 
 
 $$
-\argmin_{y_1, ..., y_N} \sum_{k=1}^{N} y_k
+argmin_{y_1, ..., y_N} \sum_{k=1}^{N} y_k
 $$
 ## Constraints
 All of the constraints below use the functionality provided by CP-SAT. However, all constraints can, and are, translated into standard MILP solver friendly inequalities via Big-M constraints in the file `src/rectangles/model_gurobi.py`. 
@@ -99,28 +99,32 @@ All of the constraints below use the functionality provided by CP-SAT. However, 
 ### Constraint 1: Binding $x_k$ and $y_k$
 This constraint uses `OnlyEnforceIf` in CP-SAT to encode the following. 
 $$
-\begin{align*}
+\begin{aligned}
 x_k &\geq 1 \quad \text{if}\quad y_k = 1 \\
 x_k &= 0 \quad \text{if}\quad y_k = 0
-\end{align*}
+\end{aligned}
 $$
 
 ### Constraint 2: Overlap Constraint
 Note that two rectangles that cover the same pixel cannot exist on the same depth. 
 This constraint again uses `OnlyEnforceIf` to encode the following equation where $s,t$ are indices of two rectangles that overlap. 
-$$x_s \neq x_t\quad \text{if}\quad y_s = 1, y_t = 1 $$
+$$
+x_s \neq x_t\quad \text{if}\quad y_s = 1, y_t = 1
+$$
 
 ### Constraint 3: Set Cover Constraint
 For each pixel $i,j$, ensure that at least one rectangle of the correct color is included in the solution.  
-$$\sum_{s \in G_{ij}}x_s \geq 1$$
+$$
+\sum_{s \in G_{ij}}x_s \geq 1
+$$
 
 ### Constraint 4: Max Equality Constraint 
 As alluded to in the variables section, for all pixels $i,j$, capture the maximum height of the rectangle of the correct and incorrect colors. This constraint uses `AddMaxEquality` in CP-SAT.
 $$
-\begin{align*}
+\begin{aligned}
 g_{ij} &= max\{x_s: s \in G_{ij}\}\\
 b_{ij} &= max\{x_t: t \in B_{ij}\}
-\end{align*}
+\end{aligned}
 $$
 ### Constraint 5: Image Reproduction Constraint
 For all pixels $i,j$ ensure that a rectangle covering $i,j$ of the correct color is closer to the viewer than a rectangle of the incorrect color. 
@@ -140,18 +144,25 @@ This is the case for my example. I could not find a symmetry breaking constraint
 ### Constraint 7: Background is ____ Constraint (Optional)
 This constraint is optional, but improves run-time substantially on the harder instances. For simpler images, the run-time is manageable without this constraint. If $b$ represents the index of rectangle $R_b$ that makes the background a certain color, the constraint is as follows. 
 $$
-\begin{align*}
+\begin{aligned}
 x_{b} &= 1\\
 y_b &= 1
-\end{align*}
+\end{aligned}
 $$
 
 ## Model performance
+Below is the shortest solution to example 36. The optimization took about 45 seconds. 
 
+<img src="./test_experiment/img_other/optimal_soln.png" width="600" alt="Description" />
 
+In general optimization is reasonably quick. Of the 50 examples in the test experiment, only 4 took more than a few minutes. However, one example took nearly 90 minutes.  
+
+<img src="./test_experiment/img_other/solve_time.png" width="600" alt="Description" />
 
 ## Summary 
-Here we h ave the summary 
+In this document, I introduce a novel combinatorial optimization task and a model for generating optimal solutions to that task. The model works reasonably well, but is conditioned on a number of assumptions that I would like to remove. 
+
+In particular, the model has access to far fewer rectangles than a subject. While I have not found an example where I delete a critical rectangle, I would like a guarantee that my rectangle generating procedure doesn't leave out such critical rectangles. 
 
 ## Next steps
 * Run experiment to test subject ability on the task 
