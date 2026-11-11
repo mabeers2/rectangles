@@ -1,0 +1,107 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 6
+        },
+        {
+            "row_min": 7,
+            "row_max": 22,
+            "col_min": 10,
+            "col_max": 26,
+            "color": 0
+        },
+        {
+            "row_min": 15,
+            "row_max": 29,
+            "col_min": 16,
+            "col_max": 26,
+            "color": 7
+        },
+        {
+            "row_min": 22,
+            "row_max": 25,
+            "col_min": 11,
+            "col_max": 28,
+            "color": 2
+        },
+        {
+            "row_min": 8,
+            "row_max": 11,
+            "col_min": 22,
+            "col_max": 24,
+            "color": 9
+        },
+        {
+            "row_min": 5,
+            "row_max": 20,
+            "col_min": 5,
+            "col_max": 11,
+            "color": 9
+        },
+        {
+            "row_min": 7,
+            "row_max": 22,
+            "col_min": 14,
+            "col_max": 18,
+            "color": 9
+        },
+        {
+            "row_min": 5,
+            "row_max": 9,
+            "col_min": 1,
+            "col_max": 7,
+            "color": 9
+        },
+        {
+            "row_min": 28,
+            "row_max": 29,
+            "col_min": 24,
+            "col_max": 26,
+            "color": 5
+        },
+        {
+            "row_min": 16,
+            "row_max": 21,
+            "col_min": 14,
+            "col_max": 21,
+            "color": 1
+        },
+        {
+            "row_min": 0,
+            "row_max": 12,
+            "col_min": 9,
+            "col_max": 17,
+            "color": 6
+        },
+        {
+            "row_min": 2,
+            "row_max": 16,
+            "col_min": 8,
+            "col_max": 20,
+            "color": 8
+        },
+        {
+            "row_min": 16,
+            "row_max": 24,
+            "col_min": 22,
+            "col_max": 28,
+            "color": 8
+        },
+        {
+            "row_min": 6,
+            "row_max": 8,
+            "col_min": 20,
+            "col_max": 21,
+            "color": 9
+        }
+    ],
+    "program_type": "random",
+    "img_id": "example_44_len_14",
+    "seed": 54982182
+}

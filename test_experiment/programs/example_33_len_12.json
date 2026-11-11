@@ -1,0 +1,93 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 9
+        },
+        {
+            "row_min": 13,
+            "row_max": 24,
+            "col_min": 7,
+            "col_max": 12,
+            "color": 8
+        },
+        {
+            "row_min": 9,
+            "row_max": 15,
+            "col_min": 12,
+            "col_max": 28,
+            "color": 3
+        },
+        {
+            "row_min": 2,
+            "row_max": 8,
+            "col_min": 0,
+            "col_max": 5,
+            "color": 7
+        },
+        {
+            "row_min": 16,
+            "row_max": 24,
+            "col_min": 15,
+            "col_max": 21,
+            "color": 7
+        },
+        {
+            "row_min": 12,
+            "row_max": 15,
+            "col_min": 3,
+            "col_max": 11,
+            "color": 4
+        },
+        {
+            "row_min": 26,
+            "row_max": 27,
+            "col_min": 14,
+            "col_max": 19,
+            "color": 7
+        },
+        {
+            "row_min": 11,
+            "row_max": 23,
+            "col_min": 6,
+            "col_max": 9,
+            "color": 0
+        },
+        {
+            "row_min": 22,
+            "row_max": 26,
+            "col_min": 9,
+            "col_max": 14,
+            "color": 1
+        },
+        {
+            "row_min": 7,
+            "row_max": 14,
+            "col_min": 13,
+            "col_max": 16,
+            "color": 6
+        },
+        {
+            "row_min": 0,
+            "row_max": 12,
+            "col_min": 7,
+            "col_max": 21,
+            "color": 8
+        },
+        {
+            "row_min": 20,
+            "row_max": 27,
+            "col_min": 22,
+            "col_max": 25,
+            "color": 6
+        }
+    ],
+    "program_type": "random",
+    "img_id": "example_33_len_12",
+    "seed": 40765778
+}

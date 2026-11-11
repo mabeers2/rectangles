@@ -1,0 +1,65 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 3
+        },
+        {
+            "row_min": 0,
+            "row_max": 9,
+            "col_min": 0,
+            "col_max": 17,
+            "color": 1
+        },
+        {
+            "row_min": 0,
+            "row_max": 9,
+            "col_min": 17,
+            "col_max": 22,
+            "color": 2
+        },
+        {
+            "row_min": 13,
+            "row_max": 17,
+            "col_min": 10,
+            "col_max": 17,
+            "color": 5
+        },
+        {
+            "row_min": 24,
+            "row_max": 26,
+            "col_min": 0,
+            "col_max": 7,
+            "color": 7
+        },
+        {
+            "row_min": 10,
+            "row_max": 23,
+            "col_min": 4,
+            "col_max": 10,
+            "color": 8
+        },
+        {
+            "row_min": 9,
+            "row_max": 11,
+            "col_min": 23,
+            "col_max": 26,
+            "color": 6
+        },
+        {
+            "row_min": 6,
+            "row_max": 10,
+            "col_min": 25,
+            "col_max": 28,
+            "color": 9
+        }
+    ],
+    "program_type": "optimal",
+    "img_id": "example_20_len_8",
+    "solve_time_seconds": 13.800149917602539
+}

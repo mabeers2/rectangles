@@ -1,0 +1,93 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 0
+        },
+        {
+            "row_min": 21,
+            "row_max": 23,
+            "col_min": 8,
+            "col_max": 21,
+            "color": 7
+        },
+        {
+            "row_min": 18,
+            "row_max": 25,
+            "col_min": 4,
+            "col_max": 16,
+            "color": 5
+        },
+        {
+            "row_min": 8,
+            "row_max": 19,
+            "col_min": 2,
+            "col_max": 15,
+            "color": 9
+        },
+        {
+            "row_min": 9,
+            "row_max": 10,
+            "col_min": 5,
+            "col_max": 9,
+            "color": 3
+        },
+        {
+            "row_min": 26,
+            "row_max": 28,
+            "col_min": 12,
+            "col_max": 24,
+            "color": 3
+        },
+        {
+            "row_min": 6,
+            "row_max": 10,
+            "col_min": 14,
+            "col_max": 25,
+            "color": 3
+        },
+        {
+            "row_min": 2,
+            "row_max": 9,
+            "col_min": 10,
+            "col_max": 16,
+            "color": 9
+        },
+        {
+            "row_min": 4,
+            "row_max": 21,
+            "col_min": 15,
+            "col_max": 25,
+            "color": 0
+        },
+        {
+            "row_min": 13,
+            "row_max": 24,
+            "col_min": 2,
+            "col_max": 13,
+            "color": 8
+        },
+        {
+            "row_min": 11,
+            "row_max": 27,
+            "col_min": 15,
+            "col_max": 19,
+            "color": 4
+        },
+        {
+            "row_min": 11,
+            "row_max": 15,
+            "col_min": 13,
+            "col_max": 28,
+            "color": 1
+        }
+    ],
+    "program_type": "random",
+    "img_id": "example_35_len_12",
+    "seed": 11995094
+}

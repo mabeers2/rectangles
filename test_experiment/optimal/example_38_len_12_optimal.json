@@ -1,0 +1,93 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 1
+        },
+        {
+            "row_min": 23,
+            "row_max": 29,
+            "col_min": 28,
+            "col_max": 29,
+            "color": 5
+        },
+        {
+            "row_min": 21,
+            "row_max": 25,
+            "col_min": 10,
+            "col_max": 11,
+            "color": 6
+        },
+        {
+            "row_min": 3,
+            "row_max": 22,
+            "col_min": 3,
+            "col_max": 6,
+            "color": 0
+        },
+        {
+            "row_min": 5,
+            "row_max": 20,
+            "col_min": 11,
+            "col_max": 23,
+            "color": 2
+        },
+        {
+            "row_min": 18,
+            "row_max": 21,
+            "col_min": 5,
+            "col_max": 11,
+            "color": 2
+        },
+        {
+            "row_min": 21,
+            "row_max": 25,
+            "col_min": 5,
+            "col_max": 10,
+            "color": 4
+        },
+        {
+            "row_min": 18,
+            "row_max": 24,
+            "col_min": 0,
+            "col_max": 4,
+            "color": 9
+        },
+        {
+            "row_min": 6,
+            "row_max": 16,
+            "col_min": 21,
+            "col_max": 23,
+            "color": 1
+        },
+        {
+            "row_min": 5,
+            "row_max": 18,
+            "col_min": 3,
+            "col_max": 16,
+            "color": 1
+        },
+        {
+            "row_min": 8,
+            "row_max": 25,
+            "col_min": 15,
+            "col_max": 22,
+            "color": 5
+        },
+        {
+            "row_min": 7,
+            "row_max": 13,
+            "col_min": 2,
+            "col_max": 15,
+            "color": 5
+        }
+    ],
+    "program_type": "optimal",
+    "img_id": "example_38_len_12",
+    "solve_time_seconds": 103.46307015419006
+}

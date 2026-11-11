@@ -1,0 +1,93 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 0
+        },
+        {
+            "row_min": 17,
+            "row_max": 27,
+            "col_min": 10,
+            "col_max": 11,
+            "color": 2
+        },
+        {
+            "row_min": 22,
+            "row_max": 24,
+            "col_min": 24,
+            "col_max": 25,
+            "color": 3
+        },
+        {
+            "row_min": 20,
+            "row_max": 27,
+            "col_min": 5,
+            "col_max": 10,
+            "color": 4
+        },
+        {
+            "row_min": 11,
+            "row_max": 12,
+            "col_min": 2,
+            "col_max": 18,
+            "color": 4
+        },
+        {
+            "row_min": 20,
+            "row_max": 22,
+            "col_min": 24,
+            "col_max": 25,
+            "color": 5
+        },
+        {
+            "row_min": 13,
+            "row_max": 15,
+            "col_min": 0,
+            "col_max": 11,
+            "color": 5
+        },
+        {
+            "row_min": 6,
+            "row_max": 20,
+            "col_min": 19,
+            "col_max": 25,
+            "color": 2
+        },
+        {
+            "row_min": 12,
+            "row_max": 29,
+            "col_min": 11,
+            "col_max": 24,
+            "color": 4
+        },
+        {
+            "row_min": 0,
+            "row_max": 11,
+            "col_min": 21,
+            "col_max": 26,
+            "color": 5
+        },
+        {
+            "row_min": 7,
+            "row_max": 12,
+            "col_min": 18,
+            "col_max": 23,
+            "color": 5
+        },
+        {
+            "row_min": 18,
+            "row_max": 24,
+            "col_min": 4,
+            "col_max": 5,
+            "color": 7
+        }
+    ],
+    "program_type": "optimal",
+    "img_id": "example_31_len_12",
+    "solve_time_seconds": 67.18911409378052
+}
