@@ -1,0 +1,94 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 9
+        },
+        {
+            "row_min": 1,
+            "row_max": 11,
+            "col_min": 3,
+            "col_max": 19,
+            "color": 2
+        },
+        {
+            "row_min": 2,
+            "row_max": 4,
+            "col_min": 1,
+            "col_max": 20,
+            "color": 4
+        },
+        {
+            "row_min": 2,
+            "row_max": 16,
+            "col_min": 12,
+            "col_max": 16,
+            "color": 4
+        },
+        {
+            "row_min": 23,
+            "row_max": 28,
+            "col_min": 15,
+            "col_max": 19,
+            "color": 4
+        },
+        {
+            "row_min": 11,
+            "row_max": 25,
+            "col_min": 24,
+            "col_max": 29,
+            "color": 2
+        },
+        {
+            "row_min": 11,
+            "row_max": 17,
+            "col_min": 8,
+            "col_max": 12,
+            "color": 3
+        },
+        {
+            "row_min": 12,
+            "row_max": 27,
+            "col_min": 25,
+            "col_max": 27,
+            "color": 3
+        },
+        {
+            "row_min": 16,
+            "row_max": 19,
+            "col_min": 14,
+            "col_max": 16,
+            "color": 5
+        },
+        {
+            "row_min": 4,
+            "row_max": 11,
+            "col_min": 24,
+            "col_max": 28,
+            "color": 6
+        },
+        {
+            "row_min": 17,
+            "row_max": 18,
+            "col_min": 3,
+            "col_max": 18,
+            "color": 6
+        },
+        {
+            "row_min": 13,
+            "row_max": 28,
+            "col_min": 17,
+            "col_max": 18,
+            "color": 1
+        }
+    ],
+    "program_type": "optimal",
+    "img_id": "example_34_len_12",
+    "solve_time_seconds": 0.060194959,
+    "nodes_explored": 307
+}

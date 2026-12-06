@@ -1,0 +1,108 @@
+{
+    "height": 30,
+    "width": 30,
+    "steps": [
+        {
+            "row_min": 0,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 30,
+            "color": 1
+        },
+        {
+            "row_min": 0,
+            "row_max": 6,
+            "col_min": 1,
+            "col_max": 9,
+            "color": 2
+        },
+        {
+            "row_min": 9,
+            "row_max": 29,
+            "col_min": 24,
+            "col_max": 26,
+            "color": 2
+        },
+        {
+            "row_min": 10,
+            "row_max": 13,
+            "col_min": 0,
+            "col_max": 14,
+            "color": 8
+        },
+        {
+            "row_min": 0,
+            "row_max": 9,
+            "col_min": 9,
+            "col_max": 22,
+            "color": 3
+        },
+        {
+            "row_min": 1,
+            "row_max": 25,
+            "col_min": 8,
+            "col_max": 12,
+            "color": 6
+        },
+        {
+            "row_min": 19,
+            "row_max": 30,
+            "col_min": 0,
+            "col_max": 10,
+            "color": 1
+        },
+        {
+            "row_min": 5,
+            "row_max": 23,
+            "col_min": 7,
+            "col_max": 8,
+            "color": 8
+        },
+        {
+            "row_min": 21,
+            "row_max": 23,
+            "col_min": 3,
+            "col_max": 21,
+            "color": 5
+        },
+        {
+            "row_min": 15,
+            "row_max": 24,
+            "col_min": 11,
+            "col_max": 15,
+            "color": 2
+        },
+        {
+            "row_min": 12,
+            "row_max": 17,
+            "col_min": 2,
+            "col_max": 11,
+            "color": 6
+        },
+        {
+            "row_min": 5,
+            "row_max": 9,
+            "col_min": 20,
+            "col_max": 25,
+            "color": 0
+        },
+        {
+            "row_min": 9,
+            "row_max": 22,
+            "col_min": 15,
+            "col_max": 26,
+            "color": 0
+        },
+        {
+            "row_min": 11,
+            "row_max": 13,
+            "col_min": 12,
+            "col_max": 19,
+            "color": 9
+        }
+    ],
+    "program_type": "optimal",
+    "img_id": "example_48_len_14",
+    "solve_time_seconds": 1.922472667,
+    "nodes_explored": 18067
+}

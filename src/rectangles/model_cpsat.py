@@ -7,7 +7,7 @@ import numpy as np
 from numpy.typing import NDArray
 from ortools.sat.python import cp_model
 
-from rectangles.base import OptimalProgram, Program, RandomProgram
+from rectangles.base import OptimalProgram, Program, RandomProgram, Rectangle
 from rectangles.ILP_rectangles import get_all_rectangles, rectangle_counts
 
 
@@ -177,6 +177,25 @@ def run_experiment_cpsat(save_path: Path, programs: list[Program]):
     print(f"ALL DONE: total time was {time.time() - global_start:.02f} seconds")
 
 
+def construct_bad_example(h,w,n_colors, step_size):
+    img = np.zeros((h,w))
+    row_min = 0 
+    col_min = 0
+    row_max = h
+    col_max = w
+    color_counter = 0
+    rectangles = []
+    while (row_max > 0) & (col_max > 0):
+        rectangles.append(Rectangle(row_min, row_max, col_min, col_max, color_counter % n_colors + 1))
+        img[row_min:row_max, col_min:col_max] = color_counter % n_colors + 1
+        color_counter += 1
+        row_max -= step_size
+        col_max -= step_size
+    return Program(h,w,rectangles)
+
+
+
+
 if __name__ == "__main__":
     # run_experiment_cpsat(
     #     dir=Path.cwd().parent / "data" / "test_experiment2", num_layers=6
@@ -184,7 +203,9 @@ if __name__ == "__main__":
 
     # Load Example program
     start = time.time()
-    rp = RandomProgram.load(Path.cwd().parent.parent / "test_experiment" / "programs" /"example_36_len_12.json")
+    # rp = RandomProgram.load(Path.cwd().parent.parent / "test_experiment" / "programs" /"example_36_len_12.json")
+    rp = construct_bad_example(30,30,2,3)
+
     model_inputs = compute_model_inputs(rp)
     model, layer_of_rect = build_model(model_inputs, len(rp))
 

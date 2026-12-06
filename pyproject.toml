@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "gurobipy>=13.0.3",
+    "joblib>=1.6.0",
     "matplotlib>=3.11.2",
+    "networkx>=3.7",
     "numba>=0.68.1",
     "numpy>=2.5.4",
     "opencv-python>=5.0.0.93",
