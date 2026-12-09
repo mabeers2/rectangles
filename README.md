@@ -18,8 +18,9 @@ The remainder of this document describes how to compute the minimum number of re
     * [Model performance](#model-performance)
 * [Summary](#summary)
 * [Next Steps](#next-steps)
-* [Repo Directory](#repo-directory)
+* [Repo Directory](#repo-directory) 
 * [Example Images](#example-images)
+* [NEW: A* Algorithm (1000x faster)](#using-A*-to-compute-shortest-programs)
 
 ## Determining the minimal number of rectangles
 In this work, there are two stages in computing the minimal number of rectangles necessary to reproduce an image. 
@@ -205,3 +206,64 @@ RP = RandomProgram.build(
 )
 ```
 ![Alt text](./test_experiment/img_other/example_grid.png)
+
+
+## Using A* To Compute Shortest Programs
+Here is an alternative method for finding the fewest number of rectangles necessary to recreate images like those presented above. This new approach, based on the A* algorithm, produces a minimal length reconstruction more quickly and with more justifiable assumptions about the rectangles selected at every step. 
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/cdf_solve_times.png" width="800"/>
+    <figcaption><em>Figure 5:</em> The CDFs compare runtimes of the two optimization approaches on the 50 examples in the test experiment. The most challenging problem for the A* based approach took 33 seconds, while the most challenging example for CP-SAT took 4909 seconds to yield an optimal solution. Furthermore, each of the A* searches are single-threaded and can be run in parallel, ultimately resulting in optimal solutions to all 50 test problems being found in ~35 seconds on my computer via A*. </figcaption>
+    </figure>
+</div>
+
+
+### The Graph that A* Searches
+The A* approach is based on what I will call "reverse painting". Consider the image shown in Figure 6. Imagine the image was created by painting a series of rectangles on top of one other. The final rectangle to be painted cannot, for instance, be a rectangle that paints the background red, because then the entire image would be red. 
+
+Which rectangles could be the final rectangles to be painted in the generation of the image? Some obvious possibilities are the entire pink region, the entire green region and the entire brown region. Other less intuitive possibilities could include, for instance, a small red rectangle in the upper right. A tiny red rectangle in the upper right may not be intuitive, but it would not contradict the image that we see in Figure 6. 
+
+Suppose we consider regions like the brown, green and pink, where an entire color can be removed from the image by reverse painting a single rectangle. Is it ever a bad idea to greedily reverse paint these rectangles? The answer is no. The green rectangle in the image must be produced by at least one green rectangle in the painting process. By immediately reverse painting the green, brown and pink rectangles we remove green, brown and pink regions in a minimal number of rectangles, whilst not adding constraints on the rectangles that could have come before the pink, green and brown. 
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_program/example_5_len_6.png" width="300"/>
+    <figcaption><em>Figure 6: Example Image 1, initial state. </em>  </figcaption>
+    </figure>
+</div>
+
+Greedily reverse painting the green, brown and pink rectangles would lead us to a different image, shown in Figure 7. The A* algorithm is a path finding algorithm on a graph. In this work, every node of the graph is an image or a state, and every directed edge between states has two properties, an edge weight and a sequence of rectangles necessary to transform one state into the other. The edge connecting the node/image shown in Figure 6 to the node/image shown in Figure 7 has weight 3, because 3 rectangles must be reverse painted to get from Figure 6 to Figure 7. 
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/state2.png" width="300"/>
+    <figcaption><em>Figure 7:</em> This is the next state after greedily reverse painting green,pink and brown regions. The white regions indicate areas that can be covered with a rectangle of arbitrary color because those regions will be covered by other rectangles later in the painting process. </figcaption>
+    </figure>
+</div>
+
+At the state shown in Figure 7, there are no rectangular regions of a unique color to greedily remove. Which rectangles should be considered for reverse-painting? Considering each color independently, this algorithm evaluates all maximal rectangles. A maximal rectangle is a rectangle that cannot be expanded up, down, left or right. There is never an advantage to choosing a non-maximal rectangle, because a maximal rectangle explains more pixels than a rectangle contained within it, whilst not removing any pixels that contradict the input image.  Maximal rectangles for the region defined as the union of Blue and erased are shown in Figure 8. A similar image could be made for the region defined as the union of the red and erased pixels. 
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/maximal_rects_blue.png" width="500"/>
+    <figcaption><em>Figure 8:</em> Maximal rectangles </figcaption>
+    </figure>
+</div>
+
+Given the state (node in the graph) shown in Figure 7, subsequent states are generated in the following way. 
+
+* For each maximal rectangle R
+    * Form a temporary new state *S* that is equivalent to the state shown in Figure 7, but with R reverse painted. 
+    * Greedily simplify *S* in the manner described in the transition from Figure 6 to Figure 7
+
+For instance, reverse painting the upper left maximal rectangle in Figure 8 leads to a temporary state where (1), the remaining blue pixels can be greedily removed and then having done so, (2) all red pixels can be greedily removed. In other words, there is an edge of weight 3 leading from the initial state shown in Figure 6 to the state shown in Figure 7. There is then another edge of weight three that connects the state in Figure 7 to the final goal state where all pixels have been reverse painted. 
+
+Note the small number of maximal rectangles relative to total possible rectangles. There are 5 additional maximal rectangles for red beyond the 5 blue maximal rectangles shown in Figure 8. Ultimately, using maximal rectangles keeps the branching factor of the graph relatively small. Shown above was a simple example  where the branching factor was 10. For most states in the test experiment, the branching factor was between 20 and 40.   
+
+### A* Implementation Details 
+The A* algorithm I implemented is written in Julia and operates on the implicit graph I described above. The A* algorithm itself is well known, but its efficacy depends strongly on the tightness of the heuristic used to produce a lower bound on the number of steps necessary to reach the goal state from any given state. 
+
+Given a state S, an obvious lower bound is the number of unique colors in S. For instance, in Figure 7, there are two remaining colors, red and blue. Therefore we need to reverse paint at least a blue rectangle and a red rectangle. I employed a slightly tighter and more sophisticated heuristic. 
+
+

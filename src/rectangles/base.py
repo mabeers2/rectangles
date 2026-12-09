@@ -214,6 +214,7 @@ class RandomProgram(Program):
 class OptimalProgram(Program):
     solve_time_seconds: int = -1
     program_type: str = "optimal"
+    nodes_explored: int = 0
 
 
 @dataclass(frozen=True)
