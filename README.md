@@ -19,8 +19,8 @@ The remainder of this document describes how to compute the minimum number of re
 * [Summary](#summary)
 * [Next Steps](#next-steps)
 * [Repo Directory](#repo-directory) 
-* [Example Images](#example-images)
-* [NEW: A* Algorithm (1000x faster)](#using-A*-to-compute-shortest-programs)
+* [Example Images](#example-images) 
+* [NEW: A* Algorithm (1000x faster)](#using-a-to-compute-shortest-programs)
 
 ## Determining the minimal number of rectangles
 In this work, there are two stages in computing the minimal number of rectangles necessary to reproduce an image. 
@@ -213,7 +213,7 @@ Here is an alternative method for finding the fewest number of rectangles necess
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_other/cdf_solve_times.png" width="800"/>
+    <img src="./test_experiment/img_other/cdf_solve_times.png" width="800">
     <figcaption><em>Figure 5:</em> The CDFs compare runtimes of the two optimization approaches on the 50 examples in the test experiment. The most challenging problem for the A* based approach took 33 seconds, while the most challenging example for CP-SAT took 4909 seconds to yield an optimal solution. Furthermore, each of the A* searches are single-threaded and can be run in parallel, ultimately resulting in optimal solutions to all 50 test problems being found in ~35 seconds on my computer via A*. </figcaption>
     </figure>
 </div>
@@ -228,7 +228,7 @@ Suppose we consider regions like the brown, green and pink, where an entire colo
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_program/example_5_len_6.png" width="300"/>
+    <img src="./test_experiment/img_program/example_5_len_6.png" width="300">
     <figcaption><em>Figure 6: Example Image 1, initial state. </em>  </figcaption>
     </figure>
 </div>
@@ -237,7 +237,7 @@ Greedily reverse painting the green, brown and pink rectangles would lead us to 
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_other/state2.png" width="300"/>
+    <img src="./test_experiment/img_other/state2.png" width="300">
     <figcaption><em>Figure 7:</em> This is the next state after greedily reverse painting green,pink and brown regions. The white regions indicate areas that can be covered with a rectangle of arbitrary color because those regions will be covered by other rectangles later in the painting process. </figcaption>
     </figure>
 </div>
@@ -246,7 +246,7 @@ At the state shown in Figure 7, there are no rectangular regions of a unique col
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_other/maximal_rects_blue.png" width="500"/>
+    <img src="./test_experiment/img_other/maximal_rects_blue.png" width="500">
     <figcaption><em>Figure 8:</em> Maximal rectangles </figcaption>
     </figure>
 </div>
