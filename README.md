@@ -228,7 +228,7 @@ Suppose we consider regions like the brown, green and pink, where an entire colo
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_program/example_5_len_6.png" width="300">
+    <img src="./test_experiment/img_program/example_5_len_6.png" width="300"><br>
     <figcaption><em>Figure 6: Example Image 1, initial state. </em>  </figcaption>
     </figure>
 </div>
@@ -246,7 +246,7 @@ At the state shown in Figure 7, there are no rectangular regions of a unique col
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_other/maximal_rects_blue.png" width="500">
+    <img src="./test_experiment/img_other/maximal_rects_blue.png" width="500"><br>
     <figcaption><em>Figure 8:</em> Maximal rectangles </figcaption>
     </figure>
 </div>
