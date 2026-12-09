@@ -237,7 +237,7 @@ Greedily reverse painting the green, brown and pink rectangles would lead us to 
 
 <div align="center">
     <figure>
-    <img src="./test_experiment/img_other/state2.png" width="300">
+    <img src="./test_experiment/img_other/state2.png" width="300"><br>
     <figcaption><em>Figure 7:</em> This is the next state after greedily reverse painting green,pink and brown regions. The white regions indicate areas that can be covered with a rectangle of arbitrary color because those regions will be covered by other rectangles later in the painting process. </figcaption>
     </figure>
 </div>
