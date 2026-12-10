@@ -20,7 +20,7 @@ The remainder of this document describes how to compute the minimum number of re
 * [Next Steps](#next-steps)
 * [Repo Directory](#repo-directory) 
 * [Example Images](#example-images) 
-* [NEW: A* Algorithm (1000x faster)](#using-a-to-compute-shortest-programs)
+* [NEW: A* Algorithm (282x faster)](#using-a-to-compute-shortest-programs)
 
 ## Determining the minimal number of rectangles
 In this work, there are two stages in computing the minimal number of rectangles necessary to reproduce an image. 
