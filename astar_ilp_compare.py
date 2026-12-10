@@ -4,6 +4,8 @@ from pathlib import Path
 from rectangles.base import OptimalProgram, Program, RandomProgram, Rectangle
 import pandas as pd
 import seaborn as sns
+from itertools import combinations
+import networkx as nx
 from rectangles.colors import get_tab10, BORDER_COLORS
 # from rectangles.program_plotting import upscale
 
@@ -211,6 +213,196 @@ def example_maximal_rectangles(save=False):
         fig.show()
 
 
+def nodes_explored_cdf(save=False):
+    fig,ax = plt.subplots(1,1)
+    sns.ecdfplot(
+        data = df.loc[:, ['nodes_explored_astar']].rename(
+            columns={"nodes_explored_astar":"Nodes Explored"}),
+        log_scale=(True, False),
+        ax=ax
+    )
+    ax.grid(True,which="major",ls="--",c='gray')
+    ax.set_xlabel("Nodes Explored")
+    ax.set_title("ECDF of Number of Nodes Explored by A* in test experiment")
+    fig.tight_layout()
+    if save:
+        fig.savefig(save, dpi=300)
+    else:
+        fig.show()
+
+
+
+def is_acyclic(vertices, edges):
+    """Test whether the directed graph induced by vertices is acyclic."""
+    vertices = set(vertices)
+    indegree = {v: 0 for v in vertices}
+    adjacency = {v: [] for v in vertices}
+
+    for u, v in edges:
+        if u in vertices and v in vertices:
+            adjacency[u].append(v)
+            indegree[v] += 1
+
+    queue = [v for v in vertices if indegree[v] == 0]
+    visited = 0
+
+    while queue:
+        u = queue.pop()
+        visited += 1
+
+        for v in adjacency[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                queue.append(v)
+
+    return visited == len(vertices)
+
+
+def color_dependency_bound(state, erased=-1):
+    """
+    Compute |C| + minimum feedback vertex set size.
+
+    Returns
+    -------
+    lower_bound : int
+    fvs : set
+        A minimum feedback vertex set.
+    edges : set
+        Directed color dependency edges (d, c).
+    """
+    state = np.asarray(state)
+    colors = [
+        c for c in np.unique(state)
+        if c != erased
+    ]
+
+    if not colors:
+        return 0, set(), set()
+
+    # Compute bounding box for each visible color.
+    boxes = {}
+
+    for c in colors:
+        positions = np.argwhere(state == c)
+        y0, x0 = positions.min(axis=0)
+        y1, x1 = positions.max(axis=0)
+        boxes[c] = (y0, y1, x0, x1)
+
+    # d -> c means some visible d pixel is inside bbox(c).
+    edges = set()
+
+    for c in colors:
+        y0, y1, x0, x1 = boxes[c]
+        region = state[y0:y1 + 1, x0:x1 + 1]
+
+        for d in colors:
+            if d == c:
+                continue
+
+            if np.any(region == d):
+                edges.add((d, c))
+
+    # Find a minimum feedback vertex set by enumeration.
+    # This is inexpensive for a small color palette.
+    fvs = None
+
+    for size in range(len(colors) + 1):
+        for subset in combinations(colors, size):
+            remaining = set(colors) - set(subset)
+
+            if is_acyclic(remaining, edges):
+                fvs = set(subset)
+                break
+
+        if fvs is not None:
+            break
+
+    lower_bound = len(colors) + len(fvs)
+
+    return lower_bound, fvs, edges
+
+
+def make_color_dependency_graph1(save=False):
+    rp = RandomProgram.load(Path.cwd() / "test_experiment" / "programs" / "example_23_len_10.json")
+
+    lb, fvs,edges = color_dependency_bound(rp.paint())
+    G = nx.DiGraph()
+    G.add_edges_from(edges)
+    cmap = np.vstack((tab10.colors, np.ones(3)))
+
+    fig,(ax1,ax2) = plt.subplots(1,2, figsize=(8,4),layout="constrained")
+    # pos = nx.spring_layout(G, seed=42)
+    pos = nx.circular_layout(G)
+    nx.draw(
+         G,
+         pos,
+         with_labels=False,
+         # node_color="lightblue",
+         node_color = [cmap[c] for c in list(G.nodes)],
+         node_size=1500,
+         font_weight="bold",
+         arrows=True,
+         arrowsize=20,
+         edge_color="gray",
+         ax=ax1
+    )
+    ax2.imshow(cmap[rp.paint()])
+    ax2.set_title("Original Image")
+    if save:
+        fig.savefig(save, dpi=300)
+    else:
+        fig.show()
+
+
+def construct_bad_example(h,w,n_colors, step_size):
+    img = np.zeros((h,w),dtype=int)
+    row_min = 0 
+    col_min = 0
+    row_max = h
+    col_max = w
+    color_counter = 0
+    while (row_max > 0) & (col_max > 0):
+        img[row_min:row_max, col_min:col_max] = color_counter % n_colors + 1
+        color_counter += 1
+        row_max -= step_size
+        col_max -= step_size
+    return img
+
+
+
+def easy_hard_overlays(save=False):
+    OP = OptimalProgram.load("./test_experiment/img_other/hard_example.json")
+    fig, (ax1, ax2) = plt.subplots(1,2, figsize=(6,3))
+    easy = construct_bad_example(30,30,10,3) - 1
+    lb, fvs,edges = color_dependency_bound(easy)
+    G = nx.DiGraph()
+    G.add_edges_from(edges)
+    cmap = np.vstack((tab10.colors, np.ones(3)))
+    ax1.imshow(cmap[easy])
+    ax1.tick_params(axis='both', which='both', bottom=False, top=False, left=False, right=False,labelbottom=False, labelleft=False)
+    ax1.set_title("Easy Example")
+    ax1.set_xlabel(f"Nodes Explored: {1}")
+    hard = construct_bad_example(30,30,2,3) - 1
+    lb, fvs,edges = color_dependency_bound(hard)
+    G = nx.DiGraph()
+    G.add_edges_from(edges)
+    cmap = np.vstack((tab10.colors, np.ones(3)))
+    ax2.imshow(cmap[hard])
+    ax2.tick_params(axis='both', which='both', bottom=False, top=False, left=False, right=False,labelbottom=False, labelleft=False)
+    ax2.set_title("Difficult Example")
+    ax2.set_xlabel(f"Nodes Explored: {OP.nodes_explored:,}")
+    fig.tight_layout()
+    if save:
+        fig.savefig(save, dpi=300)
+    else:
+        fig.show()
+
+
+def hard_example_steps(save=False):
+    from rectangles.program_plotting import show_steps
+    OP = OptimalProgram.load("./test_experiment/img_other/hard_example.json")
+    show_steps(OP, tab10, save=save)
+
 
 
 
@@ -218,5 +410,12 @@ tab10 = get_tab10(BORDER_COLORS.GREEN)
 df = load_data()
 # cdf_solve_times_plot("./test_experiment/img_other/cdf_solve_times.png")
 # example5(tab10, save='./test_experiment/img_other/state2.png')
-example_maximal_rectangles('./test_experiment/img_other/maximal_rects_blue.png')
+# example_maximal_rectangles('./test_experiment/img_other/maximal_rects_blue.png')
+# nodes_explored_cdf("./test_experiment/img_other/nodes_explored.png")
+# nodes_explored_cdf()
+# make_color_dependency_graph1("./test_experiment/img_other/cdg1.png")
+# easy_hard_overlays("./test_experiment/img_other/easy_hard.png")
+# hard_example_steps("./test_experiment/img_other/hard_steps.png")
+
+
 
