@@ -299,12 +299,12 @@ With this heuristic, every color can effectively contribute at most 2 to the low
 
 ### Why is this heuristic admissable? 
 Suppose we have a state $S$. Consider any sequence $R$ of reverse painting operations that erase every pixel of $S$. Let the colors in the image be partitioned into sets $D$ and $C$ as below. 
-$$
-D = \{d: \text{more than one rectangle of color d in } R\}
-$$
-$$
-C = \{c: \text{exactly one rectangle of color c in } R\}
-$$
+```math
+\begin{aligned}
+D &= \{d: \text{more than one rectangle of color d in } R\}\\
+C &= \{c: \text{exactly one rectangle of color c in } R\}
+\end{aligned}
+```
 
 Next, consider any cycle in the color dependency graph. Suppose that every color in the cycle was in $C$. This leads to impossible statements, like those discussed above. Statements like "all of the red pixels must be removed in one step before all of the red pixels are removed in one step & also all of the brown pixels must be removed in one step before all of the red pixels are removed in one step." 
 
@@ -317,9 +317,10 @@ $$
 $$
 
 We can use that inequality to produce the inequality below, which says that for every sequence $R$ of reverse painting operations (including the shortest possible sequence $R$), $R \geq |C| + \gamma.$
-$$
+
+```math
 |R| \geq |C| + |D| \geq |C| + \gamma
-$$
+```
 
 Therefore, $h$ is admissible. 
 
