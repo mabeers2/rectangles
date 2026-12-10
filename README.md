@@ -242,7 +242,7 @@ Greedily reverse painting the green, brown and pink rectangles would lead us to 
     </figure>
 </div>
 
-At the state shown in Figure 7, there are no rectangular regions of a unique color to greedily remove. Which rectangles should be considered for reverse-painting? Considering each color independently, this algorithm evaluates all maximal rectangles. A maximal rectangle is a rectangle that cannot be expanded up, down, left or right. There is never an advantage to choosing a non-maximal rectangle, because a maximal rectangle explains more pixels than a rectangle contained within it, whilst not removing any pixels that contradict the input image.  Maximal rectangles for the region defined as the union of Blue and erased are shown in Figure 8. A similar image could be made for the region defined as the union of the red and erased pixels. 
+At the state shown in Figure 7, there are no rectangular regions of a unique color to greedily remove. Which rectangles should be considered for reverse-painting? Considering each color independently, this algorithm evaluates all maximal rectangles. A maximal rectangle is a rectangle that cannot be expanded up, down, left or right. There is never an advantage to choosing a non-maximal rectangle, because a maximal rectangle explains more pixels than a rectangle contained within it, costs the same as a rectangle contained within it (cost is one rectangle), and doesn't constrain subsequent steps in any way.  Maximal rectangles for the region defined as the union of Blue and erased are shown in Figure 8. A similar image could be made for the region defined as the union of the red and erased pixels. 
 
 <div align="center">
     <figure>
@@ -255,7 +255,7 @@ Given the state (node in the graph) shown in Figure 7, subsequent states are gen
 
 * For each maximal rectangle R
     * Form a temporary new state *S* that is equivalent to the state shown in Figure 7, but with R reverse painted. 
-    * Greedily simplify *S* in the manner described in the transition from Figure 6 to Figure 7
+    * If possible, greedily reverse paint rectangles in *S* in the manner described in the transition from Figure 6 to Figure 7
 
 For instance, reverse painting the upper left maximal rectangle in Figure 8 leads to a temporary state where (1), the remaining blue pixels can be greedily removed and then having done so, (2) all red pixels can be greedily removed. In other words, there is an edge of weight 3 leading from the initial state shown in Figure 6 to the state shown in Figure 7. There is then another edge of weight three that connects the state in Figure 7 to the final goal state where all pixels have been reverse painted. 
 
@@ -266,4 +266,59 @@ The A* algorithm I implemented is written in Julia and operates on the implicit 
 
 Given a state S, an obvious lower bound is the number of unique colors in S. For instance, in Figure 7, there are two remaining colors, red and blue. Therefore we need to reverse paint at least a blue rectangle and a red rectangle. I employed a slightly tighter and more sophisticated heuristic. 
 
+The heuristic depends on the construction of a color dependency graph, shown in Figure 9. The graph is constructed as follows. 
+
+* Every color $C_i$ in the image is a node on the graph. 
+* $B(C_i)$ is a bounding box containing every pixel of color $C_i$ in the image. 
+* In the color dependency graph, a directed edge is added from color $C_i$ to color $C_j$ if immediately reverse painting $B(C_j)$ would prevent at least one pixel of color $C_i$ from being visible in the image. 
+
+For instance, in Figure 9, there are 5 edges into the pink node, because immediately reverse painting a bounding box of all the pink pixels would prevent at least one pixel of colors brown, yellow, green, orange, red from being visible. 
+
+If the color dependency graph is acyclic, then it contains instructions on how to reverse paint the image. If for instance, the color dependency graph looks like $yellow \rightarrow green \rightarrow blue$, then one can reproduce the image by reverse painting yellow, then green, then blue. 
+
+Often however, the graph is cyclic. In Figure 9, there is the cycle $brown \rightarrow orange \rightarrow pink \rightarrow brown$, which encodes the logic $B(brown)$ must be reverse painted before $B(orange)$ must be reverse painted before $B(pink)$ must be reverse painted before $B(brown)$ which is impossible. Therefore, at least one of the colors brown, orange, pink must be split into (at least) 2 rectangles. In other words, the number of rectangles necessary to account for brown, orange, pink is at least 4. This is a slightly tighter lower bound than what one gets by counting the number of unique colors (3 if we are only considering brown, orange, pink). 
+
+Suppose the brown node is removed from the color dependency graph in Figure 9. Removing the brown node removes the $brown \rightarrow orange \rightarrow pink \rightarrow brown$ cycle. Ultimately, any time a cycle exists in the color dependency graph, that is evidence that at least one color in the cycle is composed of at least 2 rectangles. A lower bound can be constructed then, by adding to the number of unique colors in an image the minimal number of vertices necessary to remove from the color dependency graph to make it acyclic.  
+
+
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/cdg1.png" width="500"><br>
+    <figcaption><em>Figure 9:</em> Color dependency graph for a particular image. 7 unique colors. Note that every node with indegree of 0 can be greedily reverse painted. </figcaption>
+    </figure>
+</div>
+
+The minimal set of vertices to remove in order to make a graph acyclic is called the minimal feedback vertex set. With a small graph like what is shown in Figure 9, the minimal feedback vertex set can be found quickly via brute force. The heuristic used in this version of A* is given by $h$ in the equation below, where $|C|$ is the number of unique colors in an image, and $\gamma$ is the cardinality of a minimal feedback vertex set.  
+
+$$
+h = |C| + \gamma
+$$
+
+With this heuristic, every color can effectively contribute at most 2 to the lower bound. This is an improvement over every color contributing exactly 1 to the lower bound. The heuristic will still be poor if the image is composed of many distinct rectangles all of two colors. See Figure 11 for an example. 
+
+### A* Performance Summary on the Test Experiment
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/nodes_explored.png" width="500"><br>
+    <figcaption><em>Figure 10:</em> ECDF of number of nodes explored by A*. The maximum number of nodes explored was 789,307. The minimum was 1, meaning that the entire image could be erased using the greedy reverse painting operations described in the previous section.</figcaption>
+    </figure>
+</div>
+
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/easy_hard.png" width="500"><br>
+    <figcaption><em>Figure 11:</em> Easy and Difficult examples. With the easy example, the upper left light blue rectangle is greedily removed, followed by the yellow, and the grey, etc resulting in an immediate solution. The difficult example, differing only in the coloring results in a large number of nodes explored before arriving at a minimal length solution. Runtime for the difficult example was about 200 seconds.  </figcaption>
+    </figure>
+</div>
+
+
+
+<div align="center">
+    <figure>
+    <img src="./test_experiment/img_other/hard_steps.png" width="500"><br>
+    <figcaption><em>Figure 12:</em> There are many different 10 step solutions to the difficult example. This is the one that A* found first. My guess is that most humans would create overlapping squares with upper left corner in the upper left corner of the canvas. </figcaption>
+    </figure>
+</div>
 
