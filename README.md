@@ -298,15 +298,14 @@ $$
 With this heuristic, every color can effectively contribute at most 2 to the lower bound. This is an improvement over every color contributing exactly 1 to the lower bound. The heuristic will still be poor if the image is composed of many distinct rectangles all of two colors. See Figure 11 for an example. 
 
 ### Why is this heuristic admissable? 
-Suppose we have a state $S$. Consider any sequence $R$ of reverse painting operations that erase every pixel of $S$. Let the colors in the image be partitioned into sets $D$ and $C$ as below. 
+Suppose we have a state $S$. Consider any sequence $R$ of reverse painting operations that erase every pixel of $S$. Define set $D$ as below. 
 ```math
 \begin{aligned}
 D &= \{d: \text{more than one rectangle of color d in } R\}\\
-C &= \{c: \text{exactly one rectangle of color c in } R\}
 \end{aligned}
 ```
 
-Next, consider any cycle in the color dependency graph. Suppose that every color in the cycle was in $C$. This leads to impossible statements, like those discussed above. Statements like "all of the red pixels must be removed in one step before all of the red pixels are removed in one step & also all of the brown pixels must be removed in one step before all of the red pixels are removed in one step." 
+Next, consider any cycle in the color dependency graph. Suppose that no color in the cycle was in $D$. This leads to impossible statements, like those discussed above. Statements like "all of the red pixels must be removed in one step before all of the red pixels are removed in one step & also all of the brown pixels must be removed in one step before all of the red pixels are removed in one step." 
 
 Therefore, every cycle in the color dependency graph must intersect $D$. 
 
@@ -316,7 +315,7 @@ $$
 |D| \geq \gamma
 $$
 
-We can use that inequality to produce the inequality below, which says that for every sequence $R$ of reverse painting operations (including the shortest possible sequence $R$), $R \geq |C| + \gamma.$
+We can use that inequality to produce the inequality below, which says that for every sequence $R$ of reverse painting operations (including the shortest possible sequence $R$), $R \geq |C| + \gamma$, where $|C|$ is again the number of unique colors in the image. 
 
 ```math
 |R| \geq |C| + |D| \geq |C| + \gamma
